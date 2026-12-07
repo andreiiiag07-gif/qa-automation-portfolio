@@ -14,13 +14,13 @@ export class InventoryPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.title = page.locator('.title');
-    this.items = page.locator('.inventory_item');
-    this.itemNames = page.locator('.inventory_item_name');
-    this.itemPrices = page.locator('.inventory_item_price');
+    this.title = page.getByTestId('title');
+    this.items = page.getByTestId('inventory-item');
+    this.itemNames = page.getByTestId('inventory-item-name');
+    this.itemPrices = page.getByTestId('inventory-item-price');
     this.sortSelect = page.getByTestId('product-sort-container');
-    this.cartBadge = page.locator('.shopping_cart_badge');
-    this.cartLink = page.locator('.shopping_cart_link');
+    this.cartBadge = page.getByTestId('shopping-cart-badge');
+    this.cartLink = page.getByTestId('shopping-cart-link');
   }
 
   /** Adds a product to the cart by its visible name, e.g. "Sauce Labs Backpack". */

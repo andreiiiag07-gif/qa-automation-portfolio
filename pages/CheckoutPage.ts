@@ -19,8 +19,8 @@ export class CheckoutPage {
     this.continueButton = page.getByTestId('continue');
     this.finishButton = page.getByTestId('finish');
     this.errorMessage = page.getByTestId('error');
-    this.itemTotal = page.locator('.summary_subtotal_label');
-    this.completeHeader = page.locator('.complete-header');
+    this.itemTotal = page.getByTestId('subtotal-label');
+    this.completeHeader = page.getByTestId('complete-header');
   }
 
   async fillCustomerInfo(firstName: string, lastName: string, postalCode: string) {

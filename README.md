@@ -9,7 +9,7 @@ A test automation project that covers three layers of web application quality, a
 | End-to-end UI tests | Playwright + TypeScript | [SauceDemo](https://www.saucedemo.com) web shop |
 | REST API tests | Playwright API testing | [Restful Booker](https://restful-booker.herokuapp.com) API |
 | Performance tests | k6 | [QuickPizza](https://quickpizza.grafana.com) demo app |
-| CI/CD | GitHub Actions | runs on every push, pull request and weekly |
+| CI | GitHub Actions | runs on every push, pull request and weekly |
 
 ## What is tested
 
@@ -43,7 +43,7 @@ A test automation project that covers three layers of web application quality, a
 ## Design choices
 
 - **Page Object Model** keeps selectors and page actions out of the tests, so a UI change is fixed in one place.
-- **Stable selectors** (`data-test` attributes and roles) instead of fragile CSS paths.
+- **Stable selectors** (`data-test` attributes and roles) instead of CSS classes or paths.
 - **Two Playwright projects** (`e2e` and `api`) with their own base URLs; they can run separately, and CI runs both into a single HTML report.
 - **Failure evidence**: traces, screenshots and videos are kept only for failed tests; the HTML report is uploaded as a CI artifact.
 - **Thresholds in k6** turn the load test into a pass/fail check instead of just a measurement.

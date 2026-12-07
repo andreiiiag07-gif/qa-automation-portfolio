@@ -14,7 +14,7 @@ test.describe('Login', () => {
     await loginPage.login(users.standard, PASSWORD);
 
     await expect(page).toHaveURL(/inventory\.html/);
-    await expect(page.locator('.title')).toHaveText('Products');
+    await expect(page.getByTestId('title')).toHaveText('Products');
   });
 
   test('locked out user sees an error', async () => {

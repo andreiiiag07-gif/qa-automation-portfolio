@@ -7,7 +7,7 @@ export class CartPage {
 
   constructor(page: Page) {
     this.page = page;
-    this.cartItems = page.locator('.cart_item');
+    this.cartItems = page.getByTestId('inventory-item');
     this.checkoutButton = page.getByTestId('checkout');
   }
 
