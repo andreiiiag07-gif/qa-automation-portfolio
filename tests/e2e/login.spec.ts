@@ -9,7 +9,12 @@ test.describe('Login', () => {
     loginPage = new LoginPage(page);
     await loginPage.goto();
   });
-
+	test('wrong username is rejected', async() => {
+		await loginPage.login('standard_',PASSWORD);
+		await expect(loginPage.errorMessage).toContainText(
+		'Username and password do not match any user in this service',);
+	});
+		
   test('standard user can log in', async ({ page }) => {
     await loginPage.login(users.standard, PASSWORD);
 
