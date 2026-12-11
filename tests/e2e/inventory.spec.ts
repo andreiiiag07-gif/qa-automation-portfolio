@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { LoginPage } from '../../pages/LoginPage';
 import { InventoryPage } from '../../pages/InventoryPage';
 import { PASSWORD, users } from '../../test-data/users';
+import { CartPage } from '../../pages/CartPage';
 
 test.describe('Inventory and cart', () => {
   let inventory: InventoryPage;
@@ -44,4 +45,14 @@ test.describe('Inventory and cart', () => {
     await inventory.removeFromCart('Sauce Labs Bike Light');
     await expect(inventory.cartBadge).toBeHidden();
   });
+  
+test('added product appears in the cart', async ({ page }) =>{
+	const cart = new CartPage(page);
+	
+	await inventory.addToCart('Sauce Labs Backpack');
+	await inventory.openCart();
+	
+	await expect(cart.cartItems).toHaveCount(1);
+	await expect(cart.cartItems).toContainText('Sauce Labs Backpack');
+});
 });
