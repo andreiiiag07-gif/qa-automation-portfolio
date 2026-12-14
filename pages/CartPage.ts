@@ -14,4 +14,11 @@ export class CartPage {
   async checkout() {
     await this.checkoutButton.click();
   }
+  
+   async removeItem(productName: string) {
+    await this.cartItems
+      .filter({ hasText: productName })
+      .getByRole('button', { name: 'Remove' })
+      .click();
+  }
 }
