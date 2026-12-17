@@ -14,13 +14,16 @@ A test automation project that covers three layers of web application quality, a
 ## What is tested
 
 **E2E (UI)** – `tests/e2e/`
-- Login: valid user, locked-out user, wrong password, empty fields (data-driven)
+- Login: valid user, locked-out user, wrong password, wrong username, empty fields (data-driven)
 - Inventory: product list, sorting by price and by name, cart badge when adding and removing items
+- Cart: an added product appears in the cart; removing one product leaves the other in place
 - Checkout: full order flow with a price-total check, required-field validation
 
 **API** – `tests/api/`
 - Full CRUD flow on bookings: create, read, full update (PUT), partial update (PATCH), delete
+- Booking list and a 404 for a booking that does not exist
 - Authentication: token generation, rejected update without a token, invalid credentials
+- Delete without a token is rejected (403), and a follow-up GET confirms the booking still exists
 
 **Performance** – `k6/`
 - Ramp-up to 5 virtual users on two endpoints, with pass/fail thresholds:

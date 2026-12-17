@@ -45,28 +45,27 @@ test.describe('Inventory and cart', () => {
     await inventory.removeFromCart('Sauce Labs Bike Light');
     await expect(inventory.cartBadge).toBeHidden();
   });
-  
-  test('added product appears in the cart', async ({ page }) =>{
-	const cart = new CartPage(page);
-	
-	await inventory.addToCart('Sauce Labs Backpack');
-	await inventory.openCart();
-	
-	await expect(cart.cartItems).toHaveCount(1);
-	await expect(cart.cartItems).toContainText('Sauce Labs Backpack');
-});
- 
-  test('removed product disappears from the cart', async ({ page }) =>{
-	const cart = new CartPage(page);
-	
-	await inventory.addToCart('Sauce Labs Backpack');
-	await inventory.addToCart('Sauce Labs Bike Light');
-	
-	await inventory.openCart();
-	
-	await cart.removeItem('Sauce Labs Backpack');
-	
-	await expect(cart.cartItems).toHaveCount(1);
-	await expect(cart.cartItems).toContainText('Sauce Labs Bike Light');
-});
+
+  test('added product appears in the cart', async ({ page }) => {
+    const cart = new CartPage(page);
+
+    await inventory.addToCart('Sauce Labs Backpack');
+    await inventory.openCart();
+
+    await expect(cart.cartItems).toHaveCount(1);
+    await expect(cart.cartItems).toContainText('Sauce Labs Backpack');
+  });
+
+  test('removed product disappears from the cart', async ({ page }) => {
+    const cart = new CartPage(page);
+
+    await inventory.addToCart('Sauce Labs Backpack');
+    await inventory.addToCart('Sauce Labs Bike Light');
+    await inventory.openCart();
+
+    await cart.removeItem('Sauce Labs Backpack');
+
+    await expect(cart.cartItems).toHaveCount(1);
+    await expect(cart.cartItems).toContainText('Sauce Labs Bike Light');
+  });
 });
